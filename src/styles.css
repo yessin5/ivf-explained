@@ -402,6 +402,22 @@ button { -webkit-tap-highlight-color: transparent; }
   pointer-events: none;
 }
 
+.watermark {
+  position: fixed;
+  bottom: clamp(1.4rem, 4vh, 2.4rem);
+  right: 32px;
+  z-index: 40;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(.5rem, 1.4vw, .62rem);
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: color-mix(in oklch, var(--ink) 38%, transparent);
+  pointer-events: none;
+  transition: opacity .3s var(--ease);
+}
+.app[data-panel="true"] .watermark { right: calc(33.3333vw + 32px); }
+
 /* ── About dialog ──────────────────────────────────────────── */
 .dialog-backdrop {
   position: fixed;
@@ -882,6 +898,8 @@ button { -webkit-tap-highlight-color: transparent; }
   .control--add { top: 138px; right: 18px; }
   .app[data-panel="true"] .control { right: 18px; }
   .credit { left: 18px; bottom: 1.1rem; }
+  .watermark { right: 18px; bottom: 1.1rem; }
+  .app[data-panel="true"] .watermark { opacity: 0; }
   .hint { bottom: 3.6rem; font-size: .68rem; }
 
   .panel {
