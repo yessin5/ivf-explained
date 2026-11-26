@@ -215,6 +215,8 @@ const LINK_CYCLE_SPEED = 0.42;
 const NODE_COLOR = '#1a1a19';
 const PAPER_COLOR = new THREE.Color('#f2f2f0');
 const INK_COLOR = new THREE.Color(NODE_COLOR);
+const WHITE_COLOR = new THREE.Color('#ffffff');
+const BLUE_MODE_COLOR = new THREE.Color('#6495ed');
 const ACCENT_COLOR = new THREE.Color('#4500b3');
 const SECTION_COLORS = new Map(sections.map((s) => [s.id, new THREE.Color(s.color)]));
 // The reference graph is a perspective scene: nodes and labels are sized in
@@ -526,6 +528,7 @@ function clearGraphScene() {
   for (const textures of graph.textures.values()) {
     textures.mono?.dispose();
     textures.section?.dispose();
+    textures.light?.dispose();
   }
   graph.sprites = [];
   graph.nodeSprites = [];
@@ -563,9 +566,10 @@ function buildGraphScene() {
   const basePositions = new Float32Array(edges.length * 6);
   const baseGeo = new THREE.BufferGeometry();
   baseGeo.setAttribute('position', new THREE.BufferAttribute(basePositions, 3));
-  const baseMat = new THREE.LineBasicMaterial({ color: 0x1a1a19, transparent: true, opacity: 0.11, depthWrite: false });
+  // Hairline links are always present, but kept very faint until a term is
+  // selected; WebGL clamps line width to 1px, which is already the finest.
+  const baseMat = new THREE.LineBasicMaterial({ color: 0x1a1a19, transparent: true, opacity: 0.09, depthWrite: false });
   graph.baseLines = new THREE.LineSegments(baseGeo, baseMat);
-  graph.baseLines.visible = false; // relationships are revealed only for a selected term
   graph.group.add(graph.baseLines);
 
   // Revealed links: one ribbon per edge, with a pulse flowing from the
@@ -634,9 +638,9 @@ function buildGraphScene() {
   const nodeMaterial = new THREE.ShaderMaterial({
     uniforms: {
       uAccent: { value: ACCENT_COLOR },
-      uPaper: { value: PAPER_COLOR },
+      uPaper: { value: PAPER_COLOR.clone() },
       uShadow: { value: INK_COLOR },
-      uHighlight: { value: PAPER_COLOR },
+      uHighlight: { value: PAPER_COLOR.clone() },
       uFadeNear: { value: graph.fittedDistance - FADE_NEAR_OFFSET },
       uFadeFar: { value: graph.fittedDistance + FADE_FAR_OFFSET },
       uFadeStrength: { value: NODE_FADE_STRENGTH },
@@ -688,7 +692,8 @@ function buildGraphScene() {
     const style = labelStyle.get(term.id);
     const textures = {
       mono: makeLabelTexture(term.term, NODE_COLOR, style.fontSize),
-      section: makeLabelTexture(term.term, section.color, style.fontSize)
+      section: makeLabelTexture(term.term, section.color, style.fontSize),
+      light: makeLabelTexture(term.term, '#ffffff', style.fontSize)
     };
     graph.textures.set(term.id, textures);
 
@@ -802,6 +807,12 @@ function updateLinePositions() {
 
 function applyGraphStyles() {
   if (!graph.available) return;
+  // In blue mode the nodes and labels turn white and fade into the blue
+  // background when dimmed; the paper mode keeps the original duotone.
+  graph.nodeMaterial.uniforms.uPaper.value.copy(state.sectionColors ? BLUE_MODE_COLOR : PAPER_COLOR);
+  graph.nodeMaterial.uniforms.uHighlight.value.copy(state.sectionColors ? WHITE_COLOR : PAPER_COLOR);
+  graph.baseLines.material.color.set(state.sectionColors ? '#ffffff' : '#1a1a19');
+  graph.baseLines.material.opacity = state.sectionColors ? 0.12 : 0.09;
   const selected = state.selectedId;
   const focusId = selected || graph.hoveredId;
   const related = focusId ? new Set([focusId, ...(termById[focusId]?.related || [])]) : null;
@@ -824,7 +835,7 @@ function applyGraphStyles() {
     const isRelated = related?.has(id) || false;
     const isMatch = matches?.has(id) || false;
 
-    const color = state.sectionColors ? SECTION_COLORS.get(term.section) || INK_COLOR : INK_COLOR;
+    const color = state.sectionColors ? WHITE_COLOR : INK_COLOR;
     color.toArray(graph.nodeColors, i * 3);
     let nodeState = 1;
     if (focusId) nodeState = isFocused ? 2 : isRelated ? 1.3 : 0.12;
@@ -847,7 +858,7 @@ function applyGraphStyles() {
     const isMatch = matches?.has(id) || false;
 
     const textureSet = graph.textures.get(id);
-    sprite.material.map = state.sectionColors ? textureSet.section : textureSet.mono;
+    sprite.material.map = state.sectionColors ? textureSet.light : textureSet.mono;
     let opacity = style.opacity;
     if (q && !isMatch && !isSelected) opacity = 0.08;
     if (focusId) {
@@ -1588,7 +1599,7 @@ subscribe(() => {
 function syncColorMode() {
   document.documentElement.dataset.colors = String(state.sectionColors);
   ui.colorsButton.setAttribute('aria-pressed', String(state.sectionColors));
-  ui.colorsButton.setAttribute('aria-label', state.sectionColors ? 'Switch to monochrome nodes' : 'Switch to section colours');
+  ui.colorsButton.setAttribute('aria-label', state.sectionColors ? 'Switch to paper theme' : 'Switch to blue theme');
 }
 
 ui.colorsButton.addEventListener('click', () => {

@@ -52,7 +52,7 @@ Nothing is installed or bundled: the browser imports the modules in `src/` direc
 | Search (or press `/`) | Filter the graph and jump to a term |
 | `←` / `→` | Browse previous / next term while an entry is open |
 | `Esc` | Close the entry or clear the search |
-| Palette button | Colour nodes by section |
+| Palette button | Switch to the blue theme (white nodes and labels), or back to paper |
 | Sound button | Mute the interface clicks |
 | `+` button | Add a term |
 | Edit / Delete in an entry | Edit or remove a term |

@@ -33,10 +33,10 @@
   --pad-x: clamp(1.8rem, 2.8vw, 3rem);
 }
 
-/* Colour mode: the palette control tints the site blue. */
+/* Colour mode: the palette control tints the site cornflower blue. */
 html[data-colors="true"] {
-  --paper: #8fb4de;
-  --panel-paper: #b2ccec;
+  --paper: #6495ed;
+  --panel-paper: #bfd4f6;
 }
 
 * { box-sizing: border-box; }
