@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#eaeae8"/>
+  <g stroke="#1a1a19" stroke-width="1.4" opacity=".22" fill="none">
+    <path d="M150 470 330 250 520 390 700 180 880 330 1050 200"/>
+    <path d="M150 470 520 390 880 330M330 250 700 180 1050 200M520 390 1050 200"/>
+  </g>
+  <g fill="#1a1a19" opacity=".65">
+    <circle cx="150" cy="470" r="7"/><circle cx="330" cy="250" r="9"/><circle cx="520" cy="390" r="11"/><circle cx="700" cy="180" r="8"/><circle cx="880" cy="330" r="10"/><circle cx="1050" cy="200" r="7"/>
+  </g>
+  <text x="90" y="118" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="26" letter-spacing="9" fill="#1a1a19" opacity=".45">IVF, EXPLAINED PLAINLY</text>
+  <text x="86" y="220" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="84" font-weight="700" letter-spacing="-3" fill="#1a1a19">The IVF Dictionary</text>
+  <text x="90" y="282" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="27" fill="#1a1a19" opacity=".72">Every IVF term, in plain English, wired into a graph you can explore.</text>
+</svg>

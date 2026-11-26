@@ -1,0 +1,13 @@
+{
+  "name": "The IVF Dictionary",
+  "short_name": "IVF Dictionary",
+  "description": "IVF treatment vocabulary, explained plainly and mapped into an interactive 3D knowledge graph.",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#eaeae8",
+  "theme_color": "#eaeae8",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

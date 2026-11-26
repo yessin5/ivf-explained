@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <meta name="theme-color" content="#eaeae8">
+  <meta name="color-scheme" content="light">
+  <title>The IVF Dictionary</title>
+  <meta name="description" content="The words people throw around when they talk about IVF. Blastocysts, trigger shots, ICSI, PGT, live birth rates. Defined plainly and wired into a 3D graph you can explore term by term.">
+  <meta name="application-name" content="The IVF Dictionary">
+  <meta name="keywords" content="IVF dictionary,IVF glossary,IVF terms,in vitro fertilization,blastocyst,ICSI,PGT,egg retrieval,embryo transfer,OHSS,live birth rate">
+  <meta name="creator" content="ivf-explained">
+  <meta name="category" content="health">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="The IVF Dictionary">
+  <meta property="og:title" content="The IVF Dictionary">
+  <meta property="og:description" content="The vocabulary of IVF treatment, in plain English, mapped into an interactive 3D knowledge graph.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ivf-explained.example/">
+  <meta property="og:image" content="./assets/opengraph-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The IVF Dictionary">
+  <meta name="twitter:description" content="The vocabulary of IVF treatment, in plain English, mapped into an interactive 3D knowledge graph.">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./assets/manifest.webmanifest">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <a class="skip-link sr-only" href="#main-content">Skip to main content</a>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <p class="loader__credit">IVF, explained plainly</p>
+    <h1 class="loader__title" aria-label="The IVF Dictionary">
+      <span class="loader__word"><span style="--i:0">The</span></span>
+      <span class="loader__word"><span style="--i:1">IVF</span></span>
+      <span class="loader__word"><span style="--i:2">Dictionary</span></span>
+    </h1>
+    <div class="loader__bar"><span class="loader__fill" id="loaderFill"></span></div>
+  </div>
+
+  <div class="app" id="app" data-panel="false">
+    <div class="graph-wrap" id="graphWrap" aria-hidden="true"></div>
+
+    <div class="search" id="search">
+      <div class="search__field" id="searchField" data-active="false">
+        <button type="button" class="search__icon-btn" id="searchButton" aria-label="Search the dictionary" aria-expanded="false" aria-controls="searchResults">
+          <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+        </button>
+        <input id="searchInput" class="search__input" type="search" placeholder="Search the dictionary" aria-label="Search the dictionary" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="search__clear" id="searchClear" aria-label="Clear search">
+          <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <span class="search__hint" id="searchHint" aria-live="polite"></span>
+      <div class="search__results" id="searchResults" role="listbox" aria-label="Search results" data-open="false"></div>
+    </div>
+
+    <button type="button" class="control control--about" id="aboutButton" aria-label="About this project" aria-haspopup="dialog" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.4h0" stroke-width="2.4"></path><path d="M12 11v5.5"></path></svg>
+    </button>
+    <button type="button" class="control control--colors" id="colorsButton" aria-label="Switch to section colours" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.66H16c3.05 0 5.55-2.5 5.55-5.56C21.55 6 17.46 2 12 2z"></path><circle cx="8.5" cy="7.5" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="6.5" cy="12.5" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="13.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="17.5" cy="10.5" r="1.1" fill="currentColor" stroke="none"></circle></svg>
+    </button>
+    <button type="button" class="control control--sound" id="soundButton" aria-label="Mute interface sounds" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 6a8 8 0 0 1 0 12"></path></svg>
+    </button>
+    <button type="button" class="control control--add" id="addButton" aria-label="Add a term" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+    </button>
+
+    <p class="hint" id="hint">Drag to rotate <span class="hint__dot"></span> Scroll to zoom</p>
+    <p class="credit">IVF, explained plainly</p>
+
+    <aside class="panel" id="panel" aria-hidden="true" aria-label="Term details"></aside>
+  </div>
+
+  <article class="sr-only" id="main-content">
+<h1>The IVF Dictionary</h1>
+<p>The vocabulary of IVF treatment, in plain English. Educational only — this is not medical advice; your clinic is the source of truth for your own treatment.</p>
+<section>
+<h2>The Basics</h2>
+<dl>
+<div><dt>IVF</dt><dd>In vitro fertilization. Eggs and sperm are combined outside the body, embryos grow in a lab, and one is placed into the uterus.</dd></div>
+<div><dt>ICSI</dt><dd>Intracytoplasmic sperm injection. A single sperm is injected directly into an egg, bypassing the need for sperm to fertilise it on their own.</dd></div>
+<div><dt>Oocyte</dt><dd>An egg cell. In IVF this is the cell retrieved from the ovary that can be fertilised by sperm.</dd></div>
+<div><dt>Sperm</dt><dd>The male gamete. Each sperm carries half the genetic instructions needed to make an embryo.</dd></div>
+<div><dt>Fertilization</dt><dd>The moment a sperm and egg fuse and their chromosomes combine to form the first cell of an embryo.</dd></div>
+<div><dt>Zygote</dt><dd>The first single cell of a new embryo, formed as soon as the egg and sperm have fused.</dd></div>
+<div><dt>Cleavage</dt><dd>The early divisions of an embryo, where one cell splits into two, four, eight, without the embryo growing larger.</dd></div>
+<div><dt>Embryo</dt><dd>The developing early human, from the first cell division until implantation and the early weeks of pregnancy.</dd></div>
+<div><dt>Blastocyst</dt><dd>A day-five or day-six embryo with a fluid-filled cavity, an inner cell mass and an outer layer that will become the placenta.</dd></div>
+<div><dt>Inner cell mass</dt><dd>The cluster of cells inside a blastocyst that goes on to form the fetus.</dd></div>
+<div><dt>Trophectoderm</dt><dd>The outer layer of cells of a blastocyst, which mainly develops into the placenta and supporting tissues.</dd></div>
+<div><dt>Implantation</dt><dd>The process where a blastocyst attaches to and burrows into the uterine lining.</dd></div>
+<div><dt>Endometrium</dt><dd>The lining of the uterus. It thickens each cycle and, when receptive, allows an embryo to implant.</dd></div>
+<div><dt>Gamete</dt><dd>A reproductive cell — an egg or a sperm — carrying one set of chromosomes.</dd></div>
+</dl>
+</section>
+<section>
+<h2>Stimulation &amp; Retrieval</h2>
+<dl>
+<div><dt>Ovarian stimulation</dt><dd>Hormone injections that encourage several ovarian follicles to mature at once, rather than the usual single egg.</dd></div>
+<div><dt>Follicle</dt><dd>A fluid-filled sac in the ovary that holds a developing egg.</dd></div>
+<div><dt>FSH</dt><dd>Follicle-stimulating hormone. The main injection drug that drives follicle growth during stimulation.</dd></div>
+<div><dt>LH</dt><dd>Luteinizing hormone. The natural signal that triggers ovulation; monitored closely during stimulation.</dd></div>
+<div><dt>GnRH agonist</dt><dd>A drug that first stimulates, then suppresses, the pituitary — used in the longer IVF protocol.</dd></div>
+<div><dt>GnRH antagonist</dt><dd>A drug that rapidly blocks the pituitary's LH surge, used later in a shorter stimulation cycle.</dd></div>
+<div><dt>Trigger shot</dt><dd>An injection of hCG or a GnRH agonist that makes the final eggs mature before retrieval.</dd></div>
+<div><dt>Egg retrieval</dt><dd>A short procedure under sedation where eggs are collected from the ovaries with a needle guided by ultrasound.</dd></div>
+<div><dt>OPU</dt><dd>Oocyte pick-up — the clinical shorthand for egg retrieval.</dd></div>
+<div><dt>Cumulus complex</dt><dd>An egg still surrounded by the cloud of support cells it was retrieved with.</dd></div>
+<div><dt>Freeze-all</dt><dd>Freezing every embryo from a cycle instead of doing a fresh transfer.</dd></div>
+</dl>
+</section>
+<section>
+<h2>The Lab</h2>
+<dl>
+<div><dt>Embryologist</dt><dd>The lab specialist who handles eggs, sperm and embryos throughout an IVF cycle.</dd></div>
+<div><dt>Insemination</dt><dd>Conventional IVF: sperm and egg are placed together in a dish so fertilisation can happen on its own.</dd></div>
+<div><dt>Embryo culture</dt><dd>Growing embryos in a carefully controlled incubator for two to six days after fertilisation.</dd></div>
+<div><dt>Incubator</dt><dd>A controlled chamber that keeps embryos at the right temperature, humidity and gas levels while they grow.</dd></div>
+<div><dt>Time-lapse imaging</dt><dd>A camera system that photographs developing embryos at intervals, so development can be reviewed without disturbing them.</dd></div>
+<div><dt>Blastocyst grading</dt><dd>A three-part score describing a blastocyst's expansion, inner cell mass and trophectoderm quality.</dd></div>
+<div><dt>Morphology</dt><dd>The appearance of an egg or embryo under the microscope — how its cells look and divide.</dd></div>
+<div><dt>Assisted hatching</dt><dd>Using a laser to make a small opening in the embryo's outer shell to help it hatch before implantation.</dd></div>
+<div><dt>Zona pellucida</dt><dd>The protective protein shell surrounding an egg and early embryo.</dd></div>
+<div><dt>Vitrification</dt><dd>Ultra-rapid freezing that turns embryo or egg water into a glass-like state instead of damaging ice crystals.</dd></div>
+</dl>
+</section>
+<section>
+<h2>Genetics &amp; Testing</h2>
+<dl>
+<div><dt>PGT</dt><dd>Preimplantation genetic testing: checking an embryo's chromosomes or genes before transfer.</dd></div>
+<div><dt>PGT-A</dt><dd>Preimplantation genetic testing for aneuploidy — screening embryos for the wrong number of chromosomes.</dd></div>
+<div><dt>PGT-M</dt><dd>Preimplantation genetic testing for monogenic disease — testing embryos for a specific inherited single-gene condition.</dd></div>
+<div><dt>PGT-SR</dt><dd>Preimplantation genetic testing for structural rearrangements, such as a balanced translocation.</dd></div>
+<div><dt>Embryo biopsy</dt><dd>Removing a few cells from a blastocyst for genetic testing, without harming the embryo.</dd></div>
+<div><dt>Aneuploidy</dt><dd>Having an abnormal number of chromosomes — one or more extra or missing.</dd></div>
+<div><dt>Mosaicism</dt><dd>A mixed embryo, where some cells have normal chromosomes and others do not.</dd></div>
+<div><dt>Carrier screening</dt><dd>Blood or saliva testing to find out whether you carry a gene for a recessive condition.</dd></div>
+<div><dt>Genetic counseling</dt><dd>A specialist conversation that explains genetic risks, testing options and what results actually mean.</dd></div>
+</dl>
+</section>
+<section>
+<h2>The Transfer</h2>
+<dl>
+<div><dt>Embryo transfer</dt><dd>The procedure where a thin catheter places an embryo into the uterus through the cervix.</dd></div>
+<div><dt>Fresh transfer</dt><dd>Transferring an embryo in the same cycle as egg retrieval, usually two to five days later.</dd></div>
+<div><dt>Frozen embryo transfer</dt><dd>Transferring a thawed embryo in a later cycle, with the uterine lining prepared by hormones.</dd></div>
+<div><dt>Endometrial preparation</dt><dd>Hormone treatment to build and time the uterine lining for a frozen embryo transfer.</dd></div>
+<div><dt>Progesterone</dt><dd>The hormone that makes the uterine lining receptive and supports early pregnancy.</dd></div>
+<div><dt>Window of implantation</dt><dd>The short window in each cycle when the uterine lining is ready to accept an embryo.</dd></div>
+<div><dt>ERA</dt><dd>Endometrial receptivity array: a biopsy-based test that claims to identify a shifted implantation window.</dd></div>
+<div><dt>Mock transfer</dt><dd>A practice run of the embryo transfer, done before the real one to check the route through the cervix.</dd></div>
+<div><dt>Transfer catheter</dt><dd>The thin, soft tube loaded with the embryo and used to place it in the uterus.</dd></div>
+<div><dt>Luteal support</dt><dd>Hormone supplementation after egg retrieval or transfer to support the uterine lining.</dd></div>
+<div><dt>Cervix</dt><dd>The lower opening of the uterus that the transfer catheter passes through.</dd></div>
+</dl>
+</section>
+<section>
+<h2>Outcomes &amp; Numbers</h2>
+<dl>
+<div><dt>Pregnancy test</dt><dd>A blood or urine test for hCG, done about two weeks after transfer to see if implantation occurred.</dd></div>
+<div><dt>Chemical pregnancy</dt><dd>A very early pregnancy loss detected only by a positive hCG test, before an ultrasound can see anything.</dd></div>
+<div><dt>Clinical pregnancy</dt><dd>A pregnancy confirmed by ultrasound — usually a gestational sac with a fetal pole and heartbeat.</dd></div>
+<div><dt>Live birth rate</dt><dd>The percentage of treatment cycles or transfers that result in a baby being born.</dd></div>
+<div><dt>Cumulative live birth rate</dt><dd>The chance of a baby across all transfers that come from a single egg collection.</dd></div>
+<div><dt>Pregnancy rate</dt><dd>The percentage of cycles where a pregnancy test is positive — a softer measure than live birth.</dd></div>
+<div><dt>Implantation rate</dt><dd>The percentage of transferred embryos that successfully implant.</dd></div>
+<div><dt>Miscarriage</dt><dd>The loss of a pregnancy before 20 weeks, most often caused by chromosome errors in the embryo.</dd></div>
+<div><dt>Ectopic pregnancy</dt><dd>A pregnancy that implants outside the uterus, most often in a fallopian tube.</dd></div>
+<div><dt>Success rate</dt><dd>A headline percentage — useful for comparisons only when you know the age group and denominator behind it.</dd></div>
+</dl>
+</section>
+<section>
+<h2>Risks, Choices &amp; Care</h2>
+<dl>
+<div><dt>OHSS</dt><dd>Ovarian hyperstimulation syndrome — an exaggerated response to stimulation drugs, causing swelling and fluid shifts.</dd></div>
+<div><dt>Multiple pregnancy</dt><dd>A pregnancy with more than one fetus — mainly a risk when more than one embryo is transferred.</dd></div>
+<div><dt>Donor eggs</dt><dd>Eggs from a screened donor, fertilised with a partner's or donor sperm to create an embryo for someone else.</dd></div>
+<div><dt>Donor sperm</dt><dd>Sperm from a screened donor, used when a partner's sperm is not usable or there is no male partner.</dd></div>
+<div><dt>Embryo donation</dt><dd>Giving unused frozen embryos to another person or couple for a pregnancy attempt.</dd></div>
+<div><dt>Surrogacy</dt><dd>Arranging for another person to carry a pregnancy created with an embryo from the intended parents.</dd></div>
+<div><dt>Egg freezing</dt><dd>Cryopreserving eggs for use in a future IVF cycle.</dd></div>
+<div><dt>Social freezing</dt><dd>Electively freezing eggs to preserve fertility while delaying childbearing.</dd></div>
+<div><dt>Fertility preservation</dt><dd>Saving eggs, sperm, embryos or ovarian tissue before something (often medical treatment) affects fertility.</dd></div>
+</dl>
+</section>
+<p>7 sections describing how IVF treatment works.</p>
+</article>
+
+  <script type="module" src="./src/app.js?v=2"></script>
+</body>
+</html>

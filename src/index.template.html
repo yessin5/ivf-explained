@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  <meta name="theme-color" content="#eaeae8">
+  <meta name="color-scheme" content="light">
+  <title>The IVF Dictionary</title>
+  <meta name="description" content="The words people throw around when they talk about IVF. Blastocysts, trigger shots, ICSI, PGT, live birth rates. Defined plainly and wired into a 3D graph you can explore term by term.">
+  <meta name="application-name" content="The IVF Dictionary">
+  <meta name="keywords" content="IVF dictionary,IVF glossary,IVF terms,in vitro fertilization,blastocyst,ICSI,PGT,egg retrieval,embryo transfer,OHSS,live birth rate">
+  <meta name="creator" content="ivf-explained">
+  <meta name="category" content="health">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="The IVF Dictionary">
+  <meta property="og:title" content="The IVF Dictionary">
+  <meta property="og:description" content="The vocabulary of IVF treatment, in plain English, mapped into an interactive 3D knowledge graph.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ivf-explained.example/">
+  <meta property="og:image" content="./assets/opengraph-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The IVF Dictionary">
+  <meta name="twitter:description" content="The vocabulary of IVF treatment, in plain English, mapped into an interactive 3D knowledge graph.">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./assets/manifest.webmanifest">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <a class="skip-link sr-only" href="#main-content">Skip to main content</a>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <p class="loader__credit">IVF, explained plainly</p>
+    <h1 class="loader__title" aria-label="The IVF Dictionary">
+      <span class="loader__word"><span style="--i:0">The</span></span>
+      <span class="loader__word"><span style="--i:1">IVF</span></span>
+      <span class="loader__word"><span style="--i:2">Dictionary</span></span>
+    </h1>
+    <div class="loader__bar"><span class="loader__fill" id="loaderFill"></span></div>
+  </div>
+
+  <div class="app" id="app" data-panel="false">
+    <div class="graph-wrap" id="graphWrap" aria-hidden="true"></div>
+
+    <div class="search" id="search">
+      <div class="search__field" id="searchField" data-active="false">
+        <button type="button" class="search__icon-btn" id="searchButton" aria-label="Search the dictionary" aria-expanded="false" aria-controls="searchResults">
+          <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+        </button>
+        <input id="searchInput" class="search__input" type="search" placeholder="Search the dictionary" aria-label="Search the dictionary" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="search__clear" id="searchClear" aria-label="Clear search">
+          <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <span class="search__hint" id="searchHint" aria-live="polite"></span>
+      <div class="search__results" id="searchResults" role="listbox" aria-label="Search results" data-open="false"></div>
+    </div>
+
+    <button type="button" class="control control--about" id="aboutButton" aria-label="About this project" aria-haspopup="dialog" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.4h0" stroke-width="2.4"></path><path d="M12 11v5.5"></path></svg>
+    </button>
+    <button type="button" class="control control--colors" id="colorsButton" aria-label="Switch to section colours" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.66H16c3.05 0 5.55-2.5 5.55-5.56C21.55 6 17.46 2 12 2z"></path><circle cx="8.5" cy="7.5" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="6.5" cy="12.5" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="13.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="17.5" cy="10.5" r="1.1" fill="currentColor" stroke="none"></circle></svg>
+    </button>
+    <button type="button" class="control control--sound" id="soundButton" aria-label="Mute interface sounds" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 6a8 8 0 0 1 0 12"></path></svg>
+    </button>
+    <button type="button" class="control control--add" id="addButton" aria-label="Add a term" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+    </button>
+
+    <p class="hint" id="hint">Drag to rotate <span class="hint__dot"></span> Scroll to zoom</p>
+    <p class="credit">IVF, explained plainly</p>
+
+    <aside class="panel" id="panel" aria-hidden="true" aria-label="Term details"></aside>
+  </div>
+
+  <!--ARTICLE-->
+
+  <script type="module" src="./src/app.js?v=2"></script>
+</body>
+</html>
