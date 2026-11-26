@@ -428,7 +428,7 @@ button { -webkit-tap-highlight-color: transparent; }
   opacity: 1;
   transition: opacity .4s;
 }
-.dialog-backdrop[data-starting-style], .dialog-backdrop[data-ending-style] { opacity: 0; }
+.dialog-backdrop[data-starting-style="true"], .dialog-backdrop[data-ending-style="true"] { opacity: 0; }
 
 .dialog {
   position: fixed;
@@ -447,7 +447,7 @@ button { -webkit-tap-highlight-color: transparent; }
   box-shadow: 0 30px 80px -40px #0009;
   transition: opacity .42s ease, transform .46s var(--ease);
 }
-.dialog[data-starting-style], .dialog[data-ending-style] { opacity: 0; transform: translate(-50%, -44%) scale(.96); }
+.dialog[data-starting-style="true"], .dialog[data-ending-style="true"] { opacity: 0; transform: translate(-50%, -44%) scale(.96); }
 .dialog__close {
   position: absolute;
   top: clamp(1.1rem, 2.4vw, 1.5rem);

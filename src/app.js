@@ -1188,8 +1188,13 @@ function closePanel() {
 ui.panel.addEventListener('click', (e) => {
   const tool = e.target.closest('[data-action="edit"], [data-action="delete"]');
   if (tool) {
-    if (tool.dataset.action === 'edit') openEditor(state.selectedId);
-    else requestDelete(state.selectedId);
+    try {
+      if (tool.dataset.action === 'edit') openEditor(state.selectedId);
+      else requestDelete(state.selectedId);
+    } catch (err) {
+      console.error('Could not run the term action:', err);
+      window.alert(`Could not run that action: ${err.message}`);
+    }
     return;
   }
   const termBtn = e.target.closest('[data-term], .panel__inline-link');
